@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vloop"
+version = "0.1.0"
+description = "Official implementation of Thinking Deeper, Not Longer: Adaptive Looped Latent Reasoning for Video"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "transformers>=4.54,<4.58",
+    "accelerate",
+    "safetensors",
+    "huggingface_hub",
+    "av",
+    "numpy",
+]
+
+[project.optional-dependencies]
+qwen3 = ["qwen-vl-utils==0.0.14", "torchvision"]
+test = ["pytest"]
+
+[project.scripts]
+vloop = "vloop.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["vloop*"]
